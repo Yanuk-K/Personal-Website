@@ -126,28 +126,31 @@
     padding: 14px 13px 18px;
   }
   .v60-box {
-    width: 132px;
+    width: 210px;
     margin: 0 auto;
     border: 2px solid var(--ink);
-    padding: 8px 8px 4px;
+    padding: 6px;
     background: var(--paper);
   }
-  .v60 { display: block; width: 100%; height: auto; color: var(--ink); shape-rendering: crispEdges; }
-  .steam rect { animation: steam 3.2s ease-in-out infinite alternate; }
-  .steam rect:nth-child(2) { animation-delay: .5s; }
-  .steam rect:nth-child(3) { animation-delay: 1s; }
-  .drip { opacity: 0; animation: drip 2.8s steps(6, end) infinite; }
-  .drip2 { animation-delay: 1.4s; }
-  .pour { opacity: 1; animation: pour 2.8s steps(2, end) infinite; }
-  @keyframes steam { 50% { opacity: .35; transform: translateY(-3px); } }
-  @keyframes pour { 0%, 25% { opacity: 0; } 35%, 80% { opacity: 1; } 90%, 100% { opacity: 0; } }
-  @keyframes drip {
-    0%, 25% { opacity: 0; transform: translateY(0); }
-    35% { opacity: 1; }
-    75% { opacity: 1; transform: translateY(12px); }
-    82%, 100% { opacity: 0; transform: translateY(14px); }
+  .v60-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    mix-blend-mode: multiply;
   }
-
+  .prompt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    letter-spacing: .02em;
+    color: var(--muted);
+  }
+  .prompt b { color: var(--ink); font-weight: 400; }
+  .cur { display: inline-block; width: 7px; height: 12px; background: var(--ink); animation: blink 1.1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
   .side-role { margin-top: 14px; font-size: 15px; line-height: 1.5; }
   .side-loc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 1px; }
   .side-status { margin-top: 10px; font-size: 13px; color: var(--muted); }
@@ -219,12 +222,24 @@
 
   .sec { margin-top: 24px; scroll-margin-top: 70px; }
   .sec-head {
+    position: relative;
     display: flex;
     align-items: baseline;
     gap: 8px;
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 5px;
-    margin-bottom: 2px;
+    padding-bottom: 9px;
+    margin-bottom: 4px;
+  }
+  .sec-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background-image: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%);
+    background-size: 4px 4px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
   }
   .sec-head h2 { font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
   .sec-head .no { font-size: 12px; color: var(--muted); }
@@ -260,6 +275,7 @@
   .links a { text-decoration: none; }
   .links a:hover { background: var(--ink); color: var(--paper); }
 
+  .ascii-div { margin: 18px 0 0; text-align: center; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
   .foot {
     margin-top: 26px;
     border-top: 1px solid var(--ink);
@@ -286,7 +302,7 @@
       gap: 12px;
       padding: 10px;
     }
-    .v60-box { width: 86px; flex: 0 0 auto; margin: 0; padding: 4px 4px 2px; }
+    .v60-box { width: 148px; flex: 0 0 auto; margin: 0; padding: 4px; }
     .side-role { margin-top: 0; font-size: 15px; }
     .side-loc { font-size: 12px; }
     .side-status { margin-top: 4px; font-size: 12px; }
@@ -320,7 +336,8 @@
     .work h3 { font-size: 17px; }
     .work .cat { display: block; margin: 2px 0 0; }
     .work .go { grid-row: 1 / 4; }
-    .foot { padding-bottom: 18px; }
+    .ascii-div { margin: 18px 0 0; text-align: center; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+  .foot { padding-bottom: 18px; }
   }
   @media (max-width: 380px) {
     .hero h1 { font-size: 29px; }
@@ -329,9 +346,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .steam rect, .drip, .pour { animation: none; }
-    .drip { opacity: .8; }
-    .pour { opacity: 1; }
+    .cur { animation: none; }
   }
 </style>
 </head>
@@ -357,32 +372,8 @@
 
   <div class="layout">
     <aside class="sidebar">
-      <div class="v60-box" aria-hidden="true">
-        <svg class="v60" viewBox="0 0 120 150">
-          <g class="steam" fill="currentColor">
-            <rect x="88" y="18" width="3" height="10" />
-            <rect x="96" y="12" width="3" height="14" />
-            <rect x="104" y="20" width="3" height="8" />
-          </g>
-          <g fill="none" stroke="currentColor" stroke-width="3">
-            <rect x="6" y="4" width="30" height="22" />
-            <path d="M36 12 h7 c7 0 10 4 10 10 v7" />
-            <path d="M6 10 h-4 v10 h4" />
-            <path d="M12 26 h18" />
-          </g>
-          <rect x="16" y="0" width="10" height="4" fill="currentColor" />
-          <rect x="50" y="29" width="3" height="8" class="pour" fill="currentColor" />
-          <rect x="30" y="37" width="60" height="4" fill="currentColor" />
-          <path d="M34 41 H86 L68 76 H52 Z" fill="none" stroke="currentColor" stroke-width="4" />
-          <path d="M42 47 H78 L68 68 H52 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" />
-          <rect x="56" y="66" width="12" height="4" fill="currentColor" />
-          <rect x="60" y="78" width="4" height="5" class="drip" />
-          <rect x="60" y="90" width="4" height="5" class="drip drip2" />
-          <path d="M40 100 H80 L86 128 H34 Z" fill="none" stroke="currentColor" stroke-width="4" />
-          <rect x="44" y="112" width="32" height="8" fill="currentColor" />
-          <path d="M82 105 h8 v12 h-8" fill="none" stroke="currentColor" stroke-width="3" />
-          <rect x="32" y="132" width="54" height="4" fill="currentColor" />
-        </svg>
+      <div class="v60-box">
+        <img class="v60-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACqAQAAAABXTpq4AAAFn0lEQVR4nJ2Wb4hcVxnGf/fO3Z0xibLbdGXF6FxvFKT1Q5Aa8ge6I5TWItKIdSn+CfmU+qV2pUEnIt2r0Gah6MYvQamw+WJpU8Gt2BCKNpNCdyOK0qppkez1ttF2S8PunRo2c3dmzuOHc+7MZJtdxPNl7ry897m/c85z3vN6YsNo+hsjcJNQ0CqeYogB8P5fLe97GyP5VlrG9CDeL+q44j7czbjciykGfEJunvW/cTktQwqE/iZalivuBeItuFI3QZ9wS64UsPCbc5nU/g39LbhiMPaDEG/KlfbW3d+SKzU9+E25CiwLtjmXy4uA45tpJXYGxOCHm3MNrupmXIaUFsRxBaJNue597XCBH8FxJDWqGhiZnWNCHaBC7IfWq37EGRqkRwDr+z+8dicAjVp2S0iO1ICqJJ2f02JPC3OJmAZ7Fz5MBNIf2+05qd1+Yk5VSVnQYv1rNM4CWeP5tbrl+os0J0lvX+lMO621SS6eBbId+mCCP+op3znPy9P8jot7a8N2vd45DYzVYP6LXuCH5CgFmJBU7Rx3c/z3ErBvEq094CUQgblHkqrt9rmD6z+QpMy79uU9wOka7SHhEZHTslnSO6stMyEp87K/jwO7vfs7QSe4WIv90cDzIwC99ai/vOvAFDS9R14dAZ5lrMb8oWzED3OuLEoSfLyjOb1tuUwCjE0894DXOJv9jAiXVV0vvXDwSbeqgfkusPZ1/8l/fP+F+UMROYs2Sz9amZ11q2q11iav/jVrvLx2OPZHA/wI2HZ04cDy4Y/cHkPTu8eMAI3a1VuzHRrCD/ta6cpCK9cNWu2h+UOdYIYIpzX81PPb7w7vHAbwFs08cLrWHnIGy71F9gFh+saH8EacV3taAJVBru4jJwlqQNN7MLFcTqu/XlW1vr3ivOpdeXMc2OeyZoiahdZTvy/BXdar/3l1IxdNp7W8srrqfK/3cXmt+84B4S+6JQquY69YLneI/DAvnCNjijPkacFy2aQZombhwoZ7sazM1ftLcXFC6znKAKYHs+zTpQsuZNJRd2Xc1oew91AC77o3y1M5jqbjsqatlklpTX8zBtAPochan5AktaTMuw6xSdGVGkBetnVCzvmSmu5sJ1C328m1Hf5or+bM7gLYv8vVr9TA/CGAlTvocWlBksyilHmyXDw8CjA1HjV7Wv96HeBvU7Z+xZiUlVsa1Mxvlwe4mr/WebWrjis1UG8/NskpmdTWrxA4k5cmRyi9Gxb3dgLqBrC6Mxzg6jws6eq00zKktHTqLSg9hr23fSLQ3qPZSDcCvOtAbEhp1ODy3Qxw6aPnV/VcrxYmQPzeKbj6mRvq/cmdlZ8+vat/DyWQbZ8f++weLFdrWpLebD394qxOKENS+rGlpaWlxv13jf2449nQS7OS1PxNdLDa2Wf9Zc4tG9IOSTOo/6lFUIHhL0wB+Uv7R345c62Se4I3Jl4E2q09t37gwm7TDIDxIxHQPRpt+8onHu/3OalRie5uGFgvmQm1pH69J0VJ0v6UT99fkqpq2qyinzC06uvDxEXWCUmKKbkzBKh0uWdxmkhS59N9RWVBHehertMblqvzrb6iMh/A/7kxJklcCxYAeI/7EOHbA+Vdx4HBySniG+bY0yoat9Tgk4a4OZ6QNnDpiYyBkdOj6mV5oltpD2Y1A+AOQJap1AHvOtq+BtpmQ9cs1wlJnWnr/qblqgMk9jxW4+/0KoDLyiayYh/zsv0ZvrC/cGFefgYo31sOXylebC0BDL2uam/aXhQBQ5+k30evP5oA5bo/TlBxoZlRoPzQsUq/0U3qwNCXqPVC71mt6MKfm4HdQfOTY1ZruO76HP0q/8YzQPm+zzdcX6hnswOfA/hnWvTR3a9e2m01q8U+rh9xXxk+XeyjOVOwlO2BkdQdCLm6OtjmBwPOAqC+ZX/fH/8FSlAiqlmG8awAAAAASUVORK5CYII=" width="140" height="170" alt="V60 pour-over coffee" />
       </div>
       <div>
         <p class="side-role" data-i18n="role">Software engineer</p>
@@ -399,6 +390,7 @@
     <main class="main">
       <section class="hero" id="index">
         <div class="hero-inner">
+          <p class="prompt">guest@yk:~$ <b>whoami</b><span class="cur"></span></p>
           <h1 data-i18n="name">YEUNWOOK KIM</h1>
           <p class="sub" data-i18n="sub">김연욱 · 金然郁</p>
           <p class="lede" data-i18n="intro">I build blockchain tools, cloud services, and small experiments with coffee and mahjong.</p>
@@ -428,6 +420,7 @@
         </div>
       </section>
 
+      <p class="ascii-div" aria-hidden="true">.:*~*:._.:*~*:._.:*~*:._.:*~*:.</p>
       <footer class="foot"><span data-i18n="copyright">© 2026 Yeunwook Kim</span></footer>
     </main>
   </div>
@@ -462,7 +455,7 @@
       title: "金然郁 — Yeunwook Kim",
       brand: "金然郁",
       name: "金然郁",
-      sub: "キム・ヨヌク · YEUNWOOK KIM",
+      sub: "キム・ヨンウク · YEUNWOOK KIM",
       role: "ソフトウェアエンジニア",
       loc: "サンフランシスコ",
       status: "仕事募集中",
