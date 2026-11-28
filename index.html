@@ -3,514 +3,1280 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Yeunwook Kim — Software Engineer</title>
-<meta name="description" content="Yeunwook Kim — software engineer in San Francisco. Blockchain tools, cloud services, coffee, and mahjong." />
-<meta name="theme-color" content="#f0eee5" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121110'/%3E%3Cpath d='M8 8h16l-6 10H14z' fill='none' stroke='%23f0eee5' stroke-width='2'/%3E%3Crect x='14' y='20' width='4' height='4' fill='%23f0eee5'/%3E%3C/svg%3E" />
-<link rel="preload" href="/fonts/dotgothic-latin.woff2" as="font" type="font/woff2" crossorigin />
+<title>Yeunwook Kim — Founder, Miramarket</title>
+<meta name="description" content="Yeunwook Kim — founder of Miramarket. AI trading infrastructure, blockchain systems, coffee, and mahjong." />
+<meta name="author" content="Yeunwook Kim" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#050508" />
+<meta name="robots" content="index,follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Yeunwook Kim" />
+<meta property="og:title" content="Yeunwook Kim — Founder, Miramarket" />
+<meta property="og:description" content="Founder of Miramarket. AI trading infrastructure, blockchain systems, coffee, and mahjong." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Yeunwook Kim — Founder, Miramarket" />
+<meta name="twitter:description" content="Founder of Miramarket. AI trading infrastructure, blockchain systems, coffee, and mahjong." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b12'/%3E%3Cpath d='M8 8h16l-6 10H14z' fill='none' stroke='%23ece9df' stroke-width='2'/%3E%3Crect x='14' y='20' width='4' height='4' fill='%23ece9df'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Yeunwook Kim",
+  "jobTitle": "Founder",
+  "worksFor": { "@type": "Organization", "name": "Miramarket, Inc.", "url": "https://miramarket.org" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "UC San Diego" },
+  "knowsAbout": ["AI trading infrastructure", "Blockchain systems", "EVM tooling", "Model quantization"],
+  "sameAs": [
+    "https://github.com/Yanuk-K",
+    "https://www.linkedin.com/in/yeun-wook-kim/",
+    "https://x.com/0xstoj",
+    "https://huggingface.co/Yanuk-K"
+  ]
+}
+</script>
 <style>
-  @font-face {
-    font-family: "DotGothic";
-    src: url("/fonts/dotgothic-latin.woff2") format("woff2");
-    font-display: swap;
-    unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF;
+  :root{
+    --w:#f2efe6;
+    --b:#050508;
+    --dim:#8d8d86;
+    --faint:#7c7c76;
+    --line:rgba(242,239,230,.22);
+    --line2:rgba(242,239,230,.55);
+    --font:"Times New Roman",Times,serif;
   }
-  @font-face {
-    font-family: "DotGothic";
-    src: url("/fonts/dotgothic-jp.woff2") format("woff2");
-    font-display: swap;
-    unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{color-scheme:dark;background:#000}
+  body{margin:0;overflow:hidden;background:#000;color:var(--w);font-family:var(--font);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit}
+  ::selection{background:var(--w);color:#000}
+  :focus-visible{outline:1px solid var(--w);outline-offset:4px}
+  .page:focus{outline:none}
+
+  .skip{position:fixed;left:-9999px;top:8px;z-index:99;padding:8px 12px;
+    background:var(--w);color:#000;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;text-decoration:none}
+  .skip:focus{left:8px}
+
+  #bga{position:fixed;inset:0;width:100%;height:100%;z-index:0;
+    image-rendering:pixelated;display:block}
+  .scan{position:fixed;inset:0;z-index:2;pointer-events:none;
+    background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+
+  .hud{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:min(1040px,calc(100% - 40px));height:calc(100% - 40px);z-index:4;
+    display:grid;grid-template-rows:44px minmax(0,1fr) 26px;
+    border:1px solid var(--line2);background:rgba(0,0,0,.2);
   }
-  @font-face {
-    font-family: "Galmuri";
-    src: url("/fonts/galmuri-ko.woff2") format("woff2");
-    font-display: swap;
+  .top{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:0 16px;border-bottom:1px solid var(--line);background:rgba(5,5,8,.86)}
+  .brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .nav{display:flex;gap:20px}
+  .nav a{font-size:9px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+    color:var(--dim);border-bottom:1px solid transparent;padding-bottom:2px;white-space:nowrap}
+  .nav a:hover{color:var(--w)}
+  .nav a.on{color:var(--w);border-bottom-color:var(--w)}
+
+  .main{display:grid;grid-template-columns:148px minmax(0,1fr);min-height:0}
+
+  .rail{display:flex;flex-direction:column;border-right:1px solid var(--line);
+    background:rgba(5,5,8,.94);min-height:0}
+  .rail a{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:baseline;
+    padding:13px 12px;border-bottom:1px solid var(--line);text-decoration:none}
+  .rail b{font-size:20px;font-weight:400;line-height:1;letter-spacing:-.04em;
+    color:transparent;-webkit-text-stroke:1px var(--w)}
+  .rail span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .rail a:hover span{color:var(--w)}
+  .rail a.on{background:var(--w);color:#000}
+  .rail a.on b{color:#000;-webkit-text-stroke:0}
+  .rail a.on span{color:#000}
+
+  .stage{position:relative;min-width:0;min-height:0;background:var(--b);
+    background-image:radial-gradient(circle,rgba(242,239,230,.055) 0 .5px,transparent .8px);
+    background-size:3px 3px;overflow:hidden}
+  .page{position:absolute;inset:0;display:none;flex-direction:column;padding:24px 30px 20px}
+  .page.active{display:flex}
+  #ascii{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:20;pointer-events:none;background:#050508}
+
+  .head{display:flex;align-items:flex-end;gap:14px;flex:none;
+    padding-bottom:11px;border-bottom:1px solid var(--line2)}
+  .head .no{font-size:36px;line-height:.8;letter-spacing:-.05em;color:transparent;
+    -webkit-text-stroke:1px var(--w)}
+  .head h1{margin:0;font-size:clamp(40px,5vw,68px);line-height:.82;letter-spacing:-.03em;
+    font-weight:400;text-transform:uppercase}
+  .body{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:16px;max-width:820px}
+
+  /* index */
+  h1.title{margin:0;font-size:clamp(54px,9.4vw,124px);line-height:.82;letter-spacing:-.05em;
+    font-weight:400;text-transform:uppercase}
+  .lede{margin:18px 0 0;font-size:22px;line-height:1.35;color:#c9c6ba}
+  .now{margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+  .now .lab{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .now h2{margin:9px 0 0;font-size:27px;font-weight:400;line-height:1.1}
+  .now p{margin:6px 0 0;font-size:16px;line-height:1.5;color:#b3b0a4;max-width:54ch}
+  .toc{margin-top:auto;border-top:1px solid var(--line2)}
+  .toc a{display:grid;grid-template-columns:40px 1fr 18px;gap:14px;align-items:baseline;
+    padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .toc a:hover{background:var(--w);color:#000;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+  .toc b{font-size:9px;font-weight:400;letter-spacing:.14em;color:var(--faint)}
+  .toc span{font-size:22px;line-height:1}
+  .toc i{font-style:normal;text-align:right;color:var(--faint)}
+
+  /* profile */
+  .statement{margin:0;font-size:clamp(28px,3.3vw,44px);line-height:1.08;letter-spacing:-.025em;max-width:24ch}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:22px;padding-top:16px;
+    border-top:1px solid var(--line)}
+  .two p{margin:0;font-size:16px;line-height:1.55;color:#c2bfb3;max-width:44ch}
+  .p-bottom{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:auto;padding-top:18px;
+    border-top:1px solid var(--line)}
+  .p-bottom .skills{margin-top:0;padding-top:0}
+  .p-bottom .hf{margin-top:0;padding-top:0}
+  .contact-body{justify-content:center}
+  .skills{padding-top:16px}
+  .skills > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:baseline;
+    padding:10px 0;border-top:1px solid var(--line)}
+  .skills dt{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .skills dd{margin:0;font-size:16px;line-height:1.45;color:#c2bfb3}
+
+  /* experience */
+  .jobs{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .page[data-page="2"] .body{overflow-y:auto;scrollbar-width:none}
+  .page[data-page="2"] .body::-webkit-scrollbar{display:none}
+  .job{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 20px;
+    border-top:1px solid var(--line)}
+  .job:first-child{border-top:0}
+  .job .y{font-size:25px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .job .y span{display:block;margin-top:4px;font-size:9px;letter-spacing:.12em;color:var(--dim)}
+  .jt{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .job h2{margin:0;font-size:23px;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+  .job h2 a{text-decoration:none;border-bottom:1px solid transparent}
+  .job h2 a:hover{border-bottom-color:var(--w)}
+  .job .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .job p{margin:4px 0 0;font-size:15.5px;line-height:1.4;color:#b3b0a4;max-width:66ch}
+  .job-link{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .job-link a{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+    text-decoration:none;border-bottom:1px solid var(--line)}
+  .job-link a:hover{color:var(--w);border-bottom-color:var(--w)}
+
+
+  /* coffee */
+  .coffee{flex:1;display:grid;grid-template-columns:210px minmax(0,1fr);gap:26px;min-height:0}
+  .clist{overflow-y:auto;border-right:1px solid var(--line);padding-right:14px;min-height:0;scrollbar-width:none}
+  .clist::-webkit-scrollbar{display:none}
+  .clist button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;
+    padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;
+    font:inherit;cursor:pointer}
+  .clist b{font-weight:400;font-size:14px;line-height:1.2}
+  .clist span{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:2px}
+  .clist button:hover b{text-decoration:underline}
+  .clist button.on{background:var(--w);color:#000;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+  .clist button.on span{color:rgba(0,0,0,.55)}
+  .cdetail{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;padding-right:4px}
+  .cdetail::-webkit-scrollbar{display:none}
+  .chead h2{margin:3px 0 0;font-size:26px;font-weight:400;line-height:1.1;letter-spacing:-.01em}
+  .cmethod{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .brewspec{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;
+    border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .brewspec > div{padding:10px 12px;border-left:1px solid var(--line)}
+  .brewspec > div:first-child{padding-left:0;border-left:0}
+  .brewspec b{display:block;font-size:30px;font-weight:400;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .brewspec span{display:block;margin-top:5px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);white-space:nowrap}
+  .ctop{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:24px;margin-top:14px;align-items:start}
+  .steps{margin:0;padding:0;list-style:none}
+  .steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:baseline;
+    padding:8px 0;border-bottom:1px solid var(--line)}
+  .steps li.nosteps{display:block;padding:10px 0;font-size:14px;color:var(--dim)}
+  .steps b{font-size:15px;font-weight:400;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .steps p{margin:0;font-size:14.5px;line-height:1.4;color:#b3b0a4}
+  .brew-note{margin:12px 0 0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:1.8}
+  .cplate{background:var(--w);padding:6px;border:1px solid var(--line2)}
+  .cplate canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+
+  /* contact */
+  .mail{display:inline-block;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em;
+    text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px;align-self:flex-start}
+  .mail:hover{background:var(--w);color:#000}
+  .linklist{margin-top:22px;border-top:1px solid var(--line2)}
+  .linklist a{display:grid;grid-template-columns:150px minmax(0,1fr) 20px;gap:18px;align-items:baseline;
+    padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .linklist a:hover{background:var(--w);color:#000;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+  .linklist span{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+  .linklist em{font-style:normal;font-size:15.5px;color:#a9a69b}
+  .linklist b{font-weight:400;text-align:right;color:var(--faint)}
+  .linklist a:hover em,.linklist a:hover b{color:rgba(0,0,0,.55)}
+  .hf{margin-top:auto;padding-top:18px}
+  .hflab{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+    padding-bottom:8px;border-bottom:1px solid var(--line2)}
+  .hf a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .hf a:hover{background:var(--w);color:#000}
+  .hf a span{font-size:17px;line-height:1.2}
+  .hf a b{font-weight:400;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .hf .more{display:inline-block;align-self:flex-start;border-bottom:1px solid var(--line);
+    padding-top:10px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+
+  .foot{display:flex;align-items:center;justify-content:space-between;
+    padding:0 14px;border-top:1px solid var(--line);background:rgba(5,5,8,.86);
+    font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  .foot b{font-weight:400;color:var(--w)}
+
+  @media (max-width:900px){
+    .main{grid-template-columns:120px minmax(0,1fr)}
+    .rail b{font-size:18px}
+  }
+  @media (max-width:760px){
+    .hud{width:calc(100% - 16px);height:calc(100% - 16px)}
+    .main{grid-template-columns:minmax(0,1fr)}
+    .rail{display:none}
+    .brand{display:none}
+    .top{justify-content:center;padding:0 8px}
+    .nav{gap:10px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{font-size:7.5px;letter-spacing:.14em}
+    .page{padding:16px 16px 14px;overflow-y:auto}
+    .head h1{font-size:clamp(34px,9vw,52px)}
+    h1.title{font-size:clamp(42px,12vw,64px)}
+    .two{grid-template-columns:1fr;gap:10px}
+    .p-bottom{grid-template-columns:1fr;gap:22px}
+    .linklist a{grid-template-columns:1fr auto;gap:4px}
+    .linklist em{grid-column:1/-1;font-size:14px}
+    .linklist b{grid-column:2;grid-row:1}
+    .skills > div{grid-template-columns:1fr;gap:2px}
+    .job{grid-template-columns:1fr;gap:2px;padding:12px 0}
+    .jobs{display:flex;flex-direction:column;gap:4px}
+    .job .y{font-size:18px}
+    .job .y span{display:inline;margin-left:8px}
+    .job h2{font-size:20px}
+    .coffee{display:block}
+    .clist{display:flex;gap:8px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);
+      padding:0 0 10px;margin-bottom:14px;scrollbar-width:none}
+    .clist::-webkit-scrollbar{display:none}
+    .clist button{width:auto;flex:0 0 auto;border-bottom:0;padding:6px 8px;border:1px solid var(--line)}
+    .clist button.on{margin:0;padding:6px 8px}
+    .clist span{display:none}
+    .ctop{grid-template-columns:1fr}
+    .cplate{width:180px}
+    .brewspec{grid-template-columns:1fr 1fr}
+    .brewspec > div{padding:10px 0 10px 12px}
+    .brewspec > div:nth-child(odd){border-left:0;padding-left:0}
+    .brewspec > div:nth-child(5){grid-column:1/-1;border-left:0;padding-left:0}
+    .steps li{grid-template-columns:50px minmax(0,1fr);gap:12px}
+  }
+  @media (max-height:820px){
+    .body{padding-top:10px}
+    .statement{font-size:38px}
+    .two{margin-top:14px;padding-top:12px}
+    .two p{font-size:15.5px;line-height:1.45}
+    .p-bottom{padding-top:12px}
+    .skills > div{padding:5px 0}
+    .skills dd{font-size:15.5px;line-height:1.4}
+    .hf a{padding:7px 0}
+    .hf a span{font-size:16px}
+  }
+  @media (max-height:740px){
+    .head h1{font-size:54px}
+    .statement{font-size:33px}
+    .two{margin-top:10px;padding-top:10px}
+    .two p{font-size:15px;line-height:1.4}
+    .skills > div{padding:3px 0}
+    .p-bottom{padding-top:8px}
   }
 
-  :root {
-    --paper: #f0eee5;
-    --paper-2: #e6e3d8;
-    --ink: #121110;
-    --muted: #6d685b;
-    --pattern: #d9d5c9;
-    --font: "DotGothic", "Noto Sans CJK JP", sans-serif;
-    --native: "Noto Sans CJK KR", "Noto Sans CJK JP", "Noto Sans", sans-serif;
-  }
-  html[lang="ja"] { --font: "DotGothic", "Noto Sans CJK JP", sans-serif; }
-  html[lang="ko"] { --font: "Galmuri", "Noto Sans CJK KR", sans-serif; }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background-color: var(--pattern);
-    background-image:
-      linear-gradient(45deg, var(--paper) 25%, transparent 25%, transparent 75%, var(--paper) 75%),
-      linear-gradient(45deg, var(--paper) 25%, transparent 25%, transparent 75%, var(--paper) 75%);
-    background-size: 8px 8px;
-    background-position: 0 0, 4px 4px;
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.7;
-    cursor: crosshair;
-    overflow-x: hidden;
-    -webkit-font-smoothing: none;
-  }
-  ::selection { background: var(--ink); color: var(--paper); }
-  a { color: inherit; }
-  button, select { font: inherit; color: inherit; cursor: crosshair; }
-  h1, h2, h3, p, ol, li { margin: 0; }
-  ol { padding: 0; list-style: none; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-  .page {
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    background: var(--paper);
-    border-left: 2px solid var(--ink);
-    border-right: 2px solid var(--ink);
-    min-height: 100vh;
-  }
-  @media (min-width: 1100px) {
-    .page { margin: 20px auto 32px; border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); }
-  }
-
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 5px 10px;
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .brand {
-    font-family: var(--font);
-    font-size: 13px;
-    letter-spacing: .02em;
-    text-decoration: none;
-    white-space: nowrap;
-    text-transform: uppercase;
-  }
-  .topbar .lang { margin-left: auto; display: flex; align-items: center; gap: 5px; }
-  .lang select {
-    appearance: none;
-    -webkit-appearance: none;
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--paper);
-    border-radius: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
-    font-size: 12px;
-    padding: 3px 18px 3px 6px;
-    background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
-    background-position: calc(100% - 9px) 52%, calc(100% - 5px) 52%;
-    background-size: 4px 4px, 4px 4px;
-    background-repeat: no-repeat;
-  }
-
-  .layout { display: grid; grid-template-columns: 238px minmax(0, 1fr); }
-  .sidebar {
-    position: sticky;
-    top: 44px;
-    align-self: start;
-    max-height: calc(100vh - 44px);
-    overflow-y: auto;
-    border-right: 2px solid var(--ink);
-    padding: 14px 13px 18px;
-  }
-  .v60-box {
-    width: 210px;
-    margin: 0 auto;
-    border: 2px solid var(--ink);
-    padding: 6px;
-    background: var(--paper);
-  }
-  .v60-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    image-rendering: pixelated;
-    mix-blend-mode: multiply;
-  }
-  .prompt {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 6px;
-    font-size: 11px;
-    letter-spacing: .02em;
-    color: var(--muted);
-  }
-  .prompt b { color: var(--ink); font-weight: 400; }
-  .cur { display: inline-block; width: 7px; height: 12px; background: var(--ink); animation: blink 1.1s steps(2) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .side-role { margin-top: 14px; font-size: 15px; line-height: 1.5; }
-  .side-loc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 1px; }
-  .side-status { margin-top: 10px; font-size: 13px; color: var(--muted); }
-  .side-status .dot { color: var(--ink); margin-right: 4px; }
-
-  .nav { margin-top: 20px; border-top: 1px solid var(--ink); }
-  .nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    padding: 7px 1px;
-    border-bottom: 1px dotted #00000033;
-    text-decoration: none;
-    font-size: 16px;
-  }
-  .nav a .n { color: var(--muted); font-size: 10px; letter-spacing: .05em; }
-  .nav a .label { font-size: 16px; }
-  .nav a:hover { background: var(--ink); color: var(--paper); }
-  .nav a:hover .n { color: var(--paper); opacity: .6; }
-
-  .main { min-width: 0; padding: 14px 16px 0; }
-
-  .hero {
-    position: relative;
-    border: 2px solid var(--ink);
-    padding: 22px;
-    overflow: hidden;
-    background: var(--paper);
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(var(--ink) 1px, transparent 1.15px),
-      radial-gradient(var(--ink) 1px, transparent 1.15px);
-    background-size: 6px 6px, 6px 6px;
-    background-position: 0 0, 3px 3px;
-    opacity: .5;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(115deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
-    mask-image: linear-gradient(115deg, transparent 0%, #000 28%, #000 72%, transparent 100%);
-  }
-  .hero-inner {
-    position: relative;
-    display: inline-block;
-    max-width: min(680px, 100%);
-    padding: 13px 16px 15px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
-  .hero h1 {
-    font-size: clamp(34px, 5.4vw, 58px);
-    line-height: .92;
-    letter-spacing: -.025em;
-    text-transform: uppercase;
-    font-weight: 400;
-  }
-  .hero .sub {
-    margin-top: 5px;
-    font-family: var(--native);
-    font-size: 12px;
-    line-height: 1.5;
-    letter-spacing: .02em;
-    color: var(--muted);
-  }
-  .hero .lede { margin-top: 10px; max-width: 54ch; font-size: 15.5px; line-height: 1.65; }
-
-  .sec { margin-top: 24px; scroll-margin-top: 70px; }
-  .sec-head {
-    position: relative;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    padding-bottom: 9px;
-    margin-bottom: 4px;
-  }
-  .sec-head::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 6px;
-    background-image: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%);
-    background-size: 4px 4px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
-  }
-  .sec-head h2 { font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
-  .sec-head .no { font-size: 12px; color: var(--muted); }
-
-  .works { border-top: 1px solid var(--ink); }
-  .work {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) auto;
-    gap: 3px 9px;
-    padding: 10px 4px 11px;
-    border-bottom: 1px solid var(--ink);
-  }
-  .work .n { grid-row: 1 / 3; font-size: 11px; color: var(--muted); padding-top: 4px; }
-  .work h3 { font-size: 19px; line-height: 1.25; font-weight: 400; }
-  .work .cat { font-size: 11px; color: var(--muted); margin-left: 6px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-  .work .desc { grid-column: 2 / 3; font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
-  .work .go { grid-column: 3; grid-row: 1 / 3; align-self: center; font-size: 18px; text-decoration: none; padding: 4px 6px; }
-  .work:hover { background: var(--ink); color: var(--paper); }
-  .work:hover .desc, .work:hover .cat, .work:hover .n { color: var(--paper); opacity: .65; }
-  .work .go:hover { background: var(--paper); color: var(--ink); }
-
-  .contact { margin-top: 24px; padding-bottom: 6px; }
-  .email {
-    display: inline-block;
-    margin: 4px 0 10px;
-    font-size: clamp(19px, 3.2vw, 27px);
-    letter-spacing: -.01em;
-    text-decoration: none;
-    border-bottom: 2px solid var(--ink);
-  }
-  .email:hover { background: var(--ink); color: var(--paper); }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
-  .links a { text-decoration: none; }
-  .links a:hover { background: var(--ink); color: var(--paper); }
-
-  .ascii-div { margin: 18px 0 0; text-align: center; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
-  .foot {
-    margin-top: 26px;
-    border-top: 1px solid var(--ink);
-    padding: 9px 0 14px;
-    font-size: 11px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .mobile-nav { display: none; }
-
-  @media (max-width: 820px) {
-    .page { border-left: 0; border-right: 0; }
-    .layout { display: block; }
-    .sidebar {
-      position: static;
-      max-height: none;
-      border-right: 0;
-      border-bottom: 2px solid var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px;
-    }
-    .v60-box { width: 148px; flex: 0 0 auto; margin: 0; padding: 4px; }
-    .side-role { margin-top: 0; font-size: 15px; }
-    .side-loc { font-size: 12px; }
-    .side-status { margin-top: 4px; font-size: 12px; }
-    .sidebar .nav { display: none; }
-    .mobile-nav {
-      display: flex;
-      position: sticky;
-      top: 44px;
-      z-index: 20;
-      background: var(--paper);
-      border-bottom: 2px solid var(--ink);
-    }
-    .mobile-nav a {
-      flex: 1;
-      text-align: center;
-      padding: 8px 4px;
-      border-right: 1px solid #00000033;
-      text-decoration: none;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: .02em;
-    }
-    .mobile-nav a:last-child { border-right: 0; }
-    .mobile-nav a:hover { background: var(--ink); color: var(--paper); }
-    .main { padding: 10px 9px 0; }
-    .hero { padding: 12px; }
-    .hero-inner { padding: 10px 12px 12px; box-shadow: 4px 4px 0 var(--ink); }
-    .hero h1 { font-size: clamp(30px, 9.5vw, 44px); }
-    .hero .lede { font-size: 15px; }
-    .sec { margin-top: 20px; scroll-margin-top: 90px; }
-    .work h3 { font-size: 17px; }
-    .work .cat { display: block; margin: 2px 0 0; }
-    .work .go { grid-row: 1 / 4; }
-    .ascii-div { margin: 18px 0 0; text-align: center; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
-  .foot { padding-bottom: 18px; }
-  }
-  @media (max-width: 380px) {
-    .hero h1 { font-size: 29px; }
-    .work h3 { font-size: 16px; }
-    .email { font-size: 18px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .cur { animation: none; }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
-<div class="page" id="top">
-  <header class="topbar">
-    <a class="brand" href="#top" data-i18n="brand">YEUNWOOK KIM</a>
-    <div class="lang">
-      <label class="sr" for="lang">Language</label>
-      <select id="lang">
-        <option value="en">EN</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-      </select>
-    </div>
+<a class="skip" href="#stage">Skip to content</a>
+<canvas id="bga" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="hud">
+  <header class="top">
+    <a class="brand" href="#index" data-go="0">Yeunwook Kim</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#index" data-go="0">Index</a>
+      <a href="#profile" data-go="1">Profile</a>
+      <a href="#experience" data-go="2">Experience</a>
+      <a href="#coffee" data-go="3">Coffee</a>
+      <a href="#contact" data-go="4">Contact</a>
+    </nav>
   </header>
 
-  <div class="mobile-nav">
-    <a href="#index" data-i18n="navIndex">Index</a>
-    <a href="#work" data-i18n="navWork">Work</a>
-    <a href="#contact" data-i18n="navContact">Contact</a>
-  </div>
+  <div class="main">
+    <nav class="rail" aria-label="Sections">
+      <a href="#index" data-go="0"><b aria-hidden="true">00</b><span>Index</span></a>
+      <a href="#profile" data-go="1"><b aria-hidden="true">01</b><span>Profile</span></a>
+      <a href="#experience" data-go="2"><b aria-hidden="true">02</b><span>Experience</span></a>
+      <a href="#coffee" data-go="3"><b aria-hidden="true">03</b><span>Coffee</span></a>
+      <a href="#contact" data-go="4"><b aria-hidden="true">04</b><span>Contact</span></a>
+    </nav>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="v60-box">
-        <img class="v60-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACqAQAAAABXTpq4AAAFn0lEQVR4nJ2Wb4hcVxnGf/fO3Z0xibLbdGXF6FxvFKT1Q5Aa8ge6I5TWItKIdSn+CfmU+qV2pUEnIt2r0Gah6MYvQamw+WJpU8Gt2BCKNpNCdyOK0qppkez1ttF2S8PunRo2c3dmzuOHc+7MZJtdxPNl7ry897m/c85z3vN6YsNo+hsjcJNQ0CqeYogB8P5fLe97GyP5VlrG9CDeL+q44j7czbjciykGfEJunvW/cTktQwqE/iZalivuBeItuFI3QZ9wS64UsPCbc5nU/g39LbhiMPaDEG/KlfbW3d+SKzU9+E25CiwLtjmXy4uA45tpJXYGxOCHm3MNrupmXIaUFsRxBaJNue597XCBH8FxJDWqGhiZnWNCHaBC7IfWq37EGRqkRwDr+z+8dicAjVp2S0iO1ICqJJ2f02JPC3OJmAZ7Fz5MBNIf2+05qd1+Yk5VSVnQYv1rNM4CWeP5tbrl+os0J0lvX+lMO621SS6eBbId+mCCP+op3znPy9P8jot7a8N2vd45DYzVYP6LXuCH5CgFmJBU7Rx3c/z3ErBvEq094CUQgblHkqrt9rmD6z+QpMy79uU9wOka7SHhEZHTslnSO6stMyEp87K/jwO7vfs7QSe4WIv90cDzIwC99ai/vOvAFDS9R14dAZ5lrMb8oWzED3OuLEoSfLyjOb1tuUwCjE0894DXOJv9jAiXVV0vvXDwSbeqgfkusPZ1/8l/fP+F+UMROYs2Sz9amZ11q2q11iav/jVrvLx2OPZHA/wI2HZ04cDy4Y/cHkPTu8eMAI3a1VuzHRrCD/ta6cpCK9cNWu2h+UOdYIYIpzX81PPb7w7vHAbwFs08cLrWHnIGy71F9gFh+saH8EacV3taAJVBru4jJwlqQNN7MLFcTqu/XlW1vr3ivOpdeXMc2OeyZoiahdZTvy/BXdar/3l1IxdNp7W8srrqfK/3cXmt+84B4S+6JQquY69YLneI/DAvnCNjijPkacFy2aQZombhwoZ7sazM1ftLcXFC6znKAKYHs+zTpQsuZNJRd2Xc1oew91AC77o3y1M5jqbjsqatlklpTX8zBtAPochan5AktaTMuw6xSdGVGkBetnVCzvmSmu5sJ1C328m1Hf5or+bM7gLYv8vVr9TA/CGAlTvocWlBksyilHmyXDw8CjA1HjV7Wv96HeBvU7Z+xZiUlVsa1Mxvlwe4mr/WebWrjis1UG8/NskpmdTWrxA4k5cmRyi9Gxb3dgLqBrC6Mxzg6jws6eq00zKktHTqLSg9hr23fSLQ3qPZSDcCvOtAbEhp1ODy3Qxw6aPnV/VcrxYmQPzeKbj6mRvq/cmdlZ8+vat/DyWQbZ8f++weLFdrWpLebD394qxOKENS+rGlpaWlxv13jf2449nQS7OS1PxNdLDa2Wf9Zc4tG9IOSTOo/6lFUIHhL0wB+Uv7R345c62Se4I3Jl4E2q09t37gwm7TDIDxIxHQPRpt+8onHu/3OalRie5uGFgvmQm1pH69J0VJ0v6UT99fkqpq2qyinzC06uvDxEXWCUmKKbkzBKh0uWdxmkhS59N9RWVBHehertMblqvzrb6iMh/A/7kxJklcCxYAeI/7EOHbA+Vdx4HBySniG+bY0yoat9Tgk4a4OZ6QNnDpiYyBkdOj6mV5oltpD2Y1A+AOQJap1AHvOtq+BtpmQ9cs1wlJnWnr/qblqgMk9jxW4+/0KoDLyiayYh/zsv0ZvrC/cGFefgYo31sOXylebC0BDL2uam/aXhQBQ5+k30evP5oA5bo/TlBxoZlRoPzQsUq/0U3qwNCXqPVC71mt6MKfm4HdQfOTY1ZruO76HP0q/8YzQPm+zzdcX6hnswOfA/hnWvTR3a9e2m01q8U+rh9xXxk+XeyjOVOwlO2BkdQdCLm6OtjmBwPOAqC+ZX/fH/8FSlAiqlmG8awAAAAASUVORK5CYII=" width="140" height="170" alt="V60 pour-over coffee" />
-      </div>
-      <div>
-        <p class="side-role" data-i18n="role">Software engineer</p>
-        <p class="side-loc" data-i18n="loc">San Francisco</p>
-        <p class="side-status"><span class="dot">●</span><span data-i18n="status">Open to work</span></p>
-      </div>
-      <nav class="nav">
-        <a href="#index"><span class="n">01</span><span class="label" data-i18n="navIndex">Index</span></a>
-        <a href="#work"><span class="n">02</span><span class="label" data-i18n="navWork">Work</span></a>
-        <a href="#contact"><span class="n">03</span><span class="label" data-i18n="navContact">Contact</span></a>
-      </nav>
-    </aside>
-
-    <main class="main">
-      <section class="hero" id="index">
-        <div class="hero-inner">
-          <p class="prompt">guest@yk:~$ <b>whoami</b><span class="cur"></span></p>
-          <h1 data-i18n="name">YEUNWOOK KIM</h1>
-          <p class="sub" data-i18n="sub">김연욱 · 金然郁</p>
-          <p class="lede" data-i18n="intro">I build blockchain tools, cloud services, and small experiments with coffee and mahjong.</p>
+    <main class="stage" id="stage" tabindex="-1">
+      <section class="page active" data-page="0" aria-label="Index">
+        <h1 class="title">Yeunwook<br>Kim</h1>
+        <p class="lede">I build trading and blockchain systems.</p>
+        <div class="now">
+          <span class="lab">Now</span>
+          <h2>Miramarket, Inc.</h2>
+          <p>Founder. AI trading infrastructure for prediction markets, perps, and tokenized stocks.</p>
+        </div>
+        <div class="toc">
+          <a href="#profile" data-go="1"><b aria-hidden="true">01</b><span>Profile</span><i aria-hidden="true">↗</i></a>
+          <a href="#experience" data-go="2"><b aria-hidden="true">02</b><span>Experience</span><i aria-hidden="true">↗</i></a>
+          <a href="#coffee" data-go="3"><b aria-hidden="true">03</b><span>Coffee</span><i aria-hidden="true">↗</i></a>
+          <a href="#contact" data-go="4"><b aria-hidden="true">04</b><span>Contact</span><i aria-hidden="true">↗</i></a>
         </div>
       </section>
 
-      <section class="sec" id="work">
-        <div class="sec-head"><h2 data-i18n="workTitle">Selected Work</h2><span class="no">01</span></div>
-        <div class="works">
-          <article class="work"><span class="n">01</span><h3>This Website <span class="cat" data-i18n="cat0">Web</span></h3><p class="desc" data-i18n="desc0">A fast, static 1-bit personal site.</p><a class="go" href="https://github.com/Yanuk-K/Personal-Website" target="_blank" rel="noreferrer" aria-label="GitHub">↗</a></article>
-          <article class="work"><span class="n">02</span><h3>Grinder Calculator <span class="cat" data-i18n="cat1">Tool</span></h3><p class="desc" data-i18n="desc1">Converts click settings between burr grinders.</p><a class="go" href="https://github.com/Yanuk-K/Personal-Website/blob/main/src/apps/grindercalc/GrinderCalcApp.tsx" target="_blank" rel="noreferrer" aria-label="GitHub">↗</a></article>
-          <article class="work"><span class="n">03</span><h3>Riichi Mahjong Score Calculator <span class="cat" data-i18n="cat2">CV</span></h3><p class="desc" data-i18n="desc2">A Raspberry Pi score calculator with custom YOLO models.</p><a class="go" href="https://github.com/Yanuk-K/Raspberry-Pi-YOLO-Riichi-Mahjong" target="_blank" rel="noreferrer" aria-label="GitHub">↗</a></article>
-          <article class="work"><span class="n">04</span><h3>Lox Interpreter <span class="cat" data-i18n="cat3">Language</span></h3><p class="desc" data-i18n="desc3">A tree-walking interpreter for the Lox programming language.</p><a class="go" href="https://github.com/Yanuk-K/LOX_Interpreter" target="_blank" rel="noreferrer" aria-label="GitHub">↗</a></article>
-          <article class="work"><span class="n">05</span><h3>Vocal Remover / ROCm <span class="cat" data-i18n="cat4">Audio</span></h3><p class="desc" data-i18n="desc4">A Linux ROCm fork of Ultimate Vocal Remover.</p><a class="go" href="https://github.com/Yanuk-K/ultimatevocalremovergui_gfx1151" target="_blank" rel="noreferrer" aria-label="GitHub">↗</a></article>
-          <article class="work"><span class="n">06</span><h3>Bass Transcription <span class="cat" data-i18n="cat5">Audio</span></h3><p class="desc" data-i18n="desc5">Turns songs into bass tab, MIDI, and PDF.</p><a class="go" href="https://github.com/Yanuk-K/bass_transcription_gfx1151" target="_blank" rel="noreferrer" aria-label="GitHub">↗</a></article>
+      <section class="page" data-page="1" aria-label="Profile">
+        <div class="head"><span class="no" aria-hidden="true">01</span><h1>Profile</h1></div>
+        <div class="body">
+          <p class="statement">I care about software that is useful, understandable, and pleasant to use.</p>
+          <div class="two">
+            <p>I studied Mathematics–Computer Science at UC San Diego. I care about systems that stay legible as they grow.</p>
+            <p>Off the clock: punk gigs, arcades and rhythm games, overly detailed coffee recipes, and Riichi Mahjong.</p>
+          </div>
+          <div class="p-bottom">
+            <dl class="skills">
+              <div><dt>Languages</dt><dd>C#, Java, C++, JavaScript / TypeScript, Solidity, Python</dd></div>
+              <div><dt>Frontend</dt><dd>React, Vite, Tailwind, Next.js</dd></div>
+              <div><dt>Cloud</dt><dd>AWS Lambda, EC2, RDS, Docker, Kubernetes</dd></div>
+              <div><dt>Local AI</dt><dd>Optimizing models for the Strix Halo (gfx1151) with ROCm.</dd></div>
+              <div><dt>Enjoys</dt><dd>EVM tooling, on-chain analytics, serverless services, audio tooling, computer vision</dd></div>
+            </dl>
+            <div class="hf">
+              <div class="hflab">Hugging Face — ROCm / Strix Halo</div>
+              <a href="https://huggingface.co/Yanuk-K/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-Q6dense-GGUF" target="_blank" rel="noreferrer"><span>Qwen3.6-35B-A3B · Q6 dense GGUF</span><b>36B</b></a>
+              <a href="https://huggingface.co/Yanuk-K/Inkling-2-Mini-Abliterated-UD-Q4_K_XL-loom" target="_blank" rel="noreferrer"><span>Inkling-2-Mini · UD-Q4_K_XL</span><b>26B</b></a>
+              <a class="more" href="https://huggingface.co/Yanuk-K" target="_blank" rel="noreferrer">huggingface.co/Yanuk-K ↗</a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="sec contact" id="contact">
-        <div class="sec-head"><h2 data-i18n="contactTitle">Contact</h2><span class="no">02</span></div>
-        <a class="email" href="mailto:yeunwookk@gmail.com">yeunwookk@gmail.com</a>
-        <div class="links">
-          <a href="https://github.com/Yanuk-K" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/yeun-wook-kim/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="https://x.com/0xstoj" target="_blank" rel="noreferrer">X ↗</a>
-          <a href="https://docs.google.com/document/d/1POl_K3ciF_5iMrNanJ71unNUUbwxHbJ3le3EcKjyveY/edit" target="_blank" rel="noreferrer" data-i18n="resume">Résumé ↗</a>
+      <section class="page" data-page="2" aria-label="Experience">
+        <div class="head"><span class="no" aria-hidden="true">02</span><h1>Experience</h1></div>
+        <div class="body">
+          <div class="jobs">
+            <article class="job">
+              <div class="y">2026<span>— Present</span></div>
+              <div>
+                <div class="jt"><h2><a href="https://miramarket.org" target="_blank" rel="noreferrer">Miramarket, Inc.</a></h2><span class="r">Founder</span></div>
+                <p>AI trading infrastructure for prediction markets, perps, and tokenized stocks. Built the MCP server and CLI.</p>
+                <p class="job-link"><a href="https://miramarket.org" target="_blank" rel="noreferrer">miramarket.org ↗</a><a href="https://github.com/miramarket/mcp-server" target="_blank" rel="noreferrer">mcp-server ↗</a></p>
+              </div>
+            </article>
+            <article class="job">
+              <div class="y">2025.04<span>— 2025.09</span></div>
+              <div>
+                <div class="jt"><h2>EIOB Inc.</h2><span class="r">Software Engineer Intern</span></div>
+                <p>Shipped dApps on EIOB's L1 mainnet. Forked Blockscout into a custom explorer and wired serverless monitoring.</p>
+              </div>
+            </article>
+            <article class="job">
+              <div class="y">2025.07<span>— 2025.09</span></div>
+              <div>
+                <div class="jt"><h2>C&amp;C I Motiv</h2><span class="r">Software Engineer Intern</span></div>
+                <p>Led the company site rebuild end to end, with UX and security baked in. Cleaned up MariaDB and wrote the docs.</p>
+              </div>
+            </article>
+            <article class="job">
+              <div class="y">2023.07<span>— 2025.04</span></div>
+              <div>
+                <div class="jt"><h2>Republic of Korea Air Force</h2><span class="r">Staff Sergeant</span></div>
+                <p>Recognized by the U.S. Air Force 51st Security Forces for leading U.S.–Korea operations supporting 13,000+ personnel, and awarded the Chief of Staff, ROKAF Award in the Air Force Accident Prevention Contest for outstanding safety initiatives.</p>
+              </div>
+            </article>
+            <article class="job">
+              <div class="y">2022.12<span>— 2023.04</span></div>
+              <div>
+                <div class="jt"><h2>Freelance</h2><span class="r">Software Engineer</span></div>
+                <p>Built a Windows app that automated futures trading for a private client. Integrated a closed HTS and its options API.</p>
+              </div>
+            </article>
+            <article class="job">
+              <div class="y">2020.08<span>— 2020.12</span></div>
+              <div>
+                <div class="jt"><h2>RealToken Inc.</h2><span class="r">Software Engineer Intern</span></div>
+                <p>Localized the company site and audited Solidity contracts. Researched the Korean market.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <p class="ascii-div" aria-hidden="true">.:*~*:._.:*~*:._.:*~*:._.:*~*:.</p>
-      <footer class="foot"><span data-i18n="copyright">© 2026 Yeunwook Kim</span></footer>
+      <section class="page" data-page="3" aria-label="Coffee">
+        <div class="head"><span class="no" aria-hidden="true">03</span><h1>Coffee</h1></div>
+        <div class="body">
+          <div class="coffee">
+            <div class="clist" id="clist" role="group" aria-label="Recipes"></div>
+            <div class="cdetail">
+              <div class="chead">
+                <span class="cmethod" id="cmethod"></span>
+                <h2 id="cname"></h2>
+              </div>
+              <div class="brewspec" id="cspec"></div>
+              <div class="ctop">
+                <div>
+                  <ol class="steps" id="csteps"></ol>
+                  <p class="brew-note" id="cnotes"></p>
+                </div>
+                <div class="cplate">
+                  <canvas id="brew" width="160" height="200" role="img" aria-label="Dithered V60 pour-over animation"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="4" aria-label="Contact">
+        <div class="head"><span class="no" aria-hidden="true">03</span><h1>Contact</h1></div>
+        <div class="body">
+          <a class="mail" href="mailto:yeunwookk@gmail.com">yeunwookk@gmail.com</a>
+          <div class="linklist">
+            <a href="https://github.com/Yanuk-K" target="_blank" rel="noreferrer"><span>GitHub</span><em>github.com/Yanuk-K</em><b aria-hidden="true">↗</b></a>
+            <a href="https://www.linkedin.com/in/yeun-wook-kim/" target="_blank" rel="noreferrer"><span>LinkedIn</span><em>in/yeun-wook-kim</em><b aria-hidden="true">↗</b></a>
+            <a href="https://x.com/0xstoj" target="_blank" rel="noreferrer"><span>X</span><em>@0xstoj</em><b aria-hidden="true">↗</b></a>
+            <a href="https://docs.google.com/document/d/1POl_K3ciF_5iMrNanJ71unNUUbwxHbJ3le3EcKjyveY/edit" target="_blank" rel="noreferrer"><span>Résumé</span><em>Google Docs</em><b aria-hidden="true">↗</b></a>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
+
+  <footer class="foot">
+    <span><b class="pn">01</b> / 05</span>
+    <span>© Yeunwook Kim</span>
+  </footer>
+  <canvas id="ascii" aria-hidden="true"></canvas>
 </div>
 
 <script>
-(function () {
-  var I18N = {
-    en: {
-      title: "Yeunwook Kim — Software Engineer",
-      brand: "YEUNWOOK KIM",
-      name: "YEUNWOOK KIM",
-      sub: "김연욱 · 金然郁",
-      role: "Software engineer",
-      loc: "San Francisco",
-      status: "Open to work",
-      navIndex: "Index", navWork: "Work", navContact: "Contact",
-      intro: "I build blockchain tools, cloud services, and small experiments with coffee and mahjong.",
-      workTitle: "Selected Work",
-      cat0: "Web", cat1: "Tool", cat2: "CV", cat3: "Language", cat4: "Audio", cat5: "Audio",
-      desc0: "A fast, static 1-bit personal site.",
-      desc1: "Converts click settings between burr grinders.",
-      desc2: "A Raspberry Pi score calculator with custom YOLO models.",
-      desc3: "A tree-walking interpreter for the Lox programming language.",
-      desc4: "A Linux ROCm fork of Ultimate Vocal Remover.",
-      desc5: "Turns songs into bass tab, MIDI, and PDF.",
-      contactTitle: "Contact",
-      resume: "Résumé ↗",
-      copyright: "© 2026 Yeunwook Kim"
-    },
-    ja: {
-      title: "金然郁 — Yeunwook Kim",
-      brand: "金然郁",
-      name: "金然郁",
-      sub: "キム・ヨンウク · YEUNWOOK KIM",
-      role: "ソフトウェアエンジニア",
-      loc: "サンフランシスコ",
-      status: "仕事募集中",
-      navIndex: "索引", navWork: "作品", navContact: "連絡",
-      intro: "ブロックチェーンのツール、クラウドサービス、コーヒーと麻雀の小さな実験を作っています。",
-      workTitle: "主な作品",
-      cat0: "ウェブ", cat1: "ツール", cat2: "画像認識", cat3: "言語", cat4: "オーディオ", cat5: "オーディオ",
-      desc0: "高速で静的な1ビットの個人サイト。",
-      desc1: "グラインダーのクリック設定を変換する計算機。",
-      desc2: "自作YOLOモデルを使ったRaspberry Piの点数計算機。",
-      desc3: "Loxプログラミング言語のツリーウォーク型インタプリタ。",
-      desc4: "Ultimate Vocal RemoverのLinux ROCmフォーク。",
-      desc5: "曲をベースタブ・MIDI・PDFに変換します。",
-      contactTitle: "連絡",
-      resume: "履歴書 ↗",
-      copyright: "© 2026 Yeunwook Kim"
-    },
-    ko: {
-      title: "김연욱 — Yeunwook Kim",
-      brand: "김연욱",
-      name: "김연욱",
-      sub: "金然郁 · YEUNWOOK KIM",
-      role: "소프트웨어 엔지니어",
-      loc: "샌프란시스코",
-      status: "구직 중",
-      navIndex: "색인", navWork: "작업", navContact: "연락",
-      intro: "블록체인 도구, 클라우드 서비스, 커피와 마작에 관한 작은 실험을 만듭니다.",
-      workTitle: "주요 작업",
-      cat0: "웹", cat1: "도구", cat2: "비전", cat3: "언어", cat4: "오디오", cat5: "오디오",
-      desc0: "빠르고 정적인 1비트 개인 사이트.",
-      desc1: "그라인더 클릭 설정을 변환하는 계산기.",
-      desc2: "자체 YOLO 모델을 쓰는 라즈베리 파이 점수 계산기.",
-      desc3: "Lox 프로그래밍 언어의 트리 워크 인터프리터.",
-      desc4: "Ultimate Vocal Remover의 Linux ROCm 포크.",
-      desc5: "곡을 베이스 탭, MIDI, PDF로 변환합니다.",
-      contactTitle: "연락",
-      resume: "이력서 ↗",
-      copyright: "© 2026 Yeunwook Kim"
+(function(){
+  "use strict";
+
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+
+  /* ---------------- 1-bit BGA ---------------- */
+  var bg = document.getElementById("bga");
+  var bx = bg.getContext("2d", { alpha: false });
+  var off = document.createElement("canvas");
+  var ox = off.getContext("2d");
+  var W = 0, H = 0, img = null;
+
+  function resizeBG(){
+    W = innerWidth < 760 ? 300 : 520;
+    H = Math.max(180, Math.round(W * innerHeight / Math.max(1, innerWidth)));
+    var maxPx = 160000;
+    if (W * H > maxPx) {
+      var k = Math.sqrt(maxPx / (W * H));
+      W = Math.max(1, Math.round(W * k));
+      H = Math.max(1, Math.round(H * k));
     }
+    off.width = W; off.height = H;
+    img = ox.createImageData(W, H);
+    bg.width = W; bg.height = H;
+  }
+  resizeBG();
+
+  function render(t){
+    var d = img.data;
+    var invW = 2 / W, invH = 2 / H;
+    for (var y = 0; y < H; y++) {
+      var v = 1 - y * invH;
+      var vv = v * v;
+      var hy = v + 0.16;
+      var glow = Math.exp(-hy * hy * 26) * 0.34;
+      var bands = Math.pow(0.5 + 0.5 * Math.sin(v * 16 + t * 0.35), 10) * 0.06;
+      var sweepV = Math.sin(v * 2.1 - t * 0.017) * 0.035;
+      var vign = 0.34 + 0.66 * Math.max(0, 1 - vv * 0.55);
+      var scan = (y % 3 === 0) ? 0.62 : 1;
+      var phase = t * 0.05 + Math.sin(v * 1.5) * 0.4;
+      var shaftFade = Math.max(0, 1 - Math.abs(v - 0.25) * 0.8);
+
+      var dy = -0.16 - v;
+      var floorOn = dy > 0;
+      var p = floorOn ? 1 / Math.max(dy, 0.02) : 0;
+      var floorFade = floorOn ? Math.min(1, dy * 3.2) : 0;
+      var gz = floorOn ? ((p * 0.34 - t * 0.07) % 1 + 1) % 1 : 0.5;
+      var gzOn = Math.abs(gz - 0.5) > 0.48;
+
+      var base = 0.02 + glow + bands + sweepV;
+      var row = (y & 7) * 8;
+
+      for (var x = 0; x < W; x++) {
+        var u = x * invW - 1;
+        var val = base;
+
+        var c = 0.5 + 0.5 * Math.cos(u * 10 + phase);
+        var shaft = c * c * c; shaft *= shaft; shaft *= c;
+        val += shaft * 0.22 * shaftFade;
+
+        if (floorOn) {
+          var gx = ((u * p * 0.42 + 0.5) % 1 + 1) % 1;
+          if (Math.abs(gx - 0.5) > 0.475) val += 0.30 * floorFade;
+          if (gzOn) val += 0.22 * floorFade;
+        }
+
+        val += Math.sin(u * 2.6 + t * 0.02) * sweepV;
+        val += Math.sin(u * 6.3 - v * 4.7 + t * 0.03) * 0.018;
+        val *= vign;
+        val *= scan;
+
+        var on = val > BAYER[row + (x & 7)] / 64 ? 255 : 0;
+        var i = (y * W + x) * 4;
+        d[i] = d[i + 1] = d[i + 2] = on;
+        d[i + 3] = 255;
+      }
+    }
+    ox.putImageData(img, 0, 0);
+    bx.imageSmoothingEnabled = false;
+    bx.drawImage(off, 0, 0, bg.width, bg.height);
+  }
+
+  var last = 0;
+  function loop(now){
+    if (document.hidden) { requestAnimationFrame(loop); return; }
+    if (now - last < (innerWidth < 760 ? 55 : 42)) { requestAnimationFrame(loop); return; }
+    last = now;
+    render(now / 1000);
+    if (!reduced) requestAnimationFrame(loop);
+  }
+  render(reduced ? 4 : 0);
+  if (!reduced) requestAnimationFrame(loop);
+  addEventListener("resize", function(){ resizeBG(); render(last / 1000); }, { passive: true });
+
+  /* ---------------- whole-HUD ASCII mode (shafuneko-style) ---------------- */
+  var pages = document.querySelectorAll(".page");
+  var links = document.querySelectorAll("[data-go]");
+  var pn = document.querySelector(".pn");
+  var hud = document.querySelector(".hud");
+  var asciiCv = document.getElementById("ascii");
+  var ids = ["index", "profile", "experience", "coffee", "contact"];
+  var titles = ["Yeunwook Kim — Founder, Miramarket", "Profile — Yeunwook Kim", "Experience — Yeunwook Kim", "Coffee — Yeunwook Kim", "Contact — Yeunwook Kim"];
+  var current = 0;
+  var asciiState = null;
+  var asciiToken = 0;
+  var ACTX = asciiCv ? asciiCv.getContext("2d") : null;
+
+  /* --- ASCII glyph atlas: each char sampled into a 4x6 ink mask --- */
+  var GX = 4, GY = 6, CELL = GX * GY;
+  var MONO = '"Courier New",Courier,monospace';
+  var glyphChars = [], glyphInk = [], glyphMask = [], glyphDot = [], glyphBucket = [];
+  var INK = 0.5;
+
+  (function buildAtlas(){
+    var probe = document.createElement("canvas").getContext("2d");
+    probe.font = "400 120px " + MONO;
+    var cw = Math.max(8, Math.round(probe.measureText("M").width));
+    var ch = 120;
+    var tmp = document.createElement("canvas");
+    tmp.width = cw; tmp.height = ch;
+    var g = tmp.getContext("2d", { willReadFrequently: true });
+    var maxInk = 0;
+    for (var code = 33; code < 127; code++) {
+      var chr = String.fromCharCode(code);
+      g.clearRect(0, 0, cw, ch);
+      g.font = "400 120px " + MONO;
+      g.fillStyle = "#fff";
+      g.textAlign = "center";
+      g.textBaseline = "alphabetic";
+      var m = g.measureText(chr);
+      var asc = m.fontBoundingBoxAscent || 96;
+      var desc = m.fontBoundingBoxDescent || 24;
+      g.fillText(chr, cw / 2, (ch - (asc + desc)) / 2 + asc);
+      var d = g.getImageData(0, 0, cw, ch).data;
+      var mask = new Float32Array(CELL);
+      var sum = 0;
+      for (var j = 0; j < GY; j++) {
+        var y0 = Math.floor(j * ch / GY), y1 = Math.ceil((j + 1) * ch / GY);
+        for (var i = 0; i < GX; i++) {
+          var x0 = Math.floor(i * cw / GX), x1 = Math.ceil((i + 1) * cw / GX);
+          var acc = 0, n = 0;
+          for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) { acc += d[(y * cw + x) * 4 + 3] / 255; n++; }
+          var v = n ? acc / n : 0;
+          mask[j * GX + i] = v;
+          sum += v;
+        }
+      }
+      var dot = 0;
+      for (var k = 0; k < CELL; k++) dot += mask[k] * mask[k];
+      glyphChars.push(chr);
+      glyphMask.push(mask);
+      glyphDot.push(dot);
+      var ink = sum / CELL;
+      glyphInk.push(ink);
+      if (ink > maxInk) maxInk = ink;
+    }
+    INK = Math.max(0.28, maxInk * 1.4);
+    for (var b = 0; b <= 20; b++) glyphBucket.push([]);
+    for (var gj = 0; gj < glyphChars.length; gj++) {
+      var bi = Math.min(20, Math.max(0, Math.round(glyphInk[gj] / 0.05)));
+      glyphBucket[bi].push(gj);
+    }
+  })();
+
+  function bestGlyph(t, mean){
+    if (mean < 0.028) return " ";
+    var lo = Math.max(0, Math.floor((mean - 0.085) / 0.05));
+    var hi = Math.min(20, Math.ceil((mean + 0.085) / 0.05));
+    var best = -1, bestScore = -1;
+    for (var b = lo; b <= hi; b++) {
+      var bucket = glyphBucket[b];
+      for (var n = 0; n < bucket.length; n++) {
+        var gi = bucket[n], g = glyphMask[gi], dot = 0;
+        for (var s = 0; s < CELL; s++) dot += t[s] * g[s];
+        var score = glyphDot[gi] > 0 ? (dot * dot) / glyphDot[gi] : 0;
+        if (score > bestScore) { bestScore = score; best = gi; }
+      }
+    }
+    if (best < 0) {
+      var nearest = 0, nd = 1e9;
+      for (var j = 0; j < glyphChars.length; j++) {
+        var dd = Math.abs(glyphInk[j] - mean);
+        if (dd < nd) { nd = dd; nearest = j; }
+      }
+      best = nearest;
+    }
+    return glyphChars[best];
+  }
+
+  /* --- capture the live HUD into a luminance buffer --- */
+  var capCanvas = document.createElement("canvas");
+  var capCtx = capCanvas.getContext("2d", { willReadFrequently: true });
+
+  function isVisible(cs){
+    return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.02;
+  }
+
+  function captureHUD(){
+    var rr = hud.getBoundingClientRect();
+    var x0 = rr.left + hud.clientLeft, y0 = rr.top + hud.clientTop;
+    var W = Math.max(1, hud.clientWidth), H = Math.max(1, hud.clientHeight);
+    var SC = 2;
+    capCanvas.width = Math.round(W * SC);
+    capCanvas.height = Math.round(H * SC);
+    var g = capCtx;
+    g.setTransform(SC, 0, 0, SC, 0, 0);
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = "#050508";
+    g.fillRect(0, 0, W, H);
+
+    var all = [hud].concat(Array.prototype.slice.call(hud.querySelectorAll("*")));
+    for (var k = 0; k < all.length; k++) {
+      var el = all[k];
+      if (el === asciiCv || el.tagName === "SCRIPT" || el.tagName === "STYLE") continue;
+      var cs = getComputedStyle(el);
+      if (!isVisible(cs)) continue;
+      var er = el.getBoundingClientRect();
+      if (!er.width || !er.height) continue;
+      var ex = er.left - x0, ey = er.top - y0, ew = er.width, eh = er.height;
+      var bg = cs.backgroundColor;
+      if (bg && bg !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(bg)) {
+        g.fillStyle = bg;
+        g.fillRect(ex, ey, ew, eh);
+      }
+      var sides = [
+        ["Top", ex, ey, ew, parseFloat(cs.borderTopWidth) || 0, cs.borderTopStyle, cs.borderTopColor],
+        ["Bottom", ex, ey + eh - (parseFloat(cs.borderBottomWidth) || 0), ew, parseFloat(cs.borderBottomWidth) || 0, cs.borderBottomStyle, cs.borderBottomColor],
+        ["Left", ex, ey, parseFloat(cs.borderLeftWidth) || 0, eh, cs.borderLeftStyle, cs.borderLeftColor],
+        ["Right", ex + ew - (parseFloat(cs.borderRightWidth) || 0), ey, parseFloat(cs.borderRightWidth) || 0, eh, cs.borderRightStyle, cs.borderRightColor]
+      ];
+      for (var si = 0; si < sides.length; si++) {
+        var sd = sides[si];
+        if (sd[4] > 0 && sd[5] !== "none") { g.fillStyle = sd[6]; g.fillRect(sd[1], sd[2], sd[3], sd[4]); }
+      }
+      if (el.tagName === "CANVAS" && el !== asciiCv) {
+        try { g.drawImage(el, ex, ey, ew, eh); } catch (e) {}
+      }
+    }
+
+    var walker = document.createTreeWalker(hud, NodeFilter.SHOW_TEXT, null, false);
+    var range = document.createRange();
+    var node;
+    while ((node = walker.nextNode())) {
+      var txt = node.nodeValue;
+      if (!txt || !txt.trim()) continue;
+      var pe = node.parentElement;
+      if (!pe || pe === asciiCv || pe.closest("#ascii") || pe.closest("script,style")) continue;
+      var pcs = getComputedStyle(pe);
+      if (!isVisible(pcs)) continue;
+      var fill = pcs.color;
+      var strokeW = parseFloat(pcs.webkitTextStrokeWidth) || 0;
+      var strokeC = pcs.webkitTextStrokeColor || fill;
+      var noFill = /rgba\([^)]*,\s*0\)$/.test(fill) || fill === "transparent";
+      if (noFill && !strokeW) continue;
+      g.font = pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily;
+      g.textAlign = "left";
+      g.textBaseline = "alphabetic";
+      var mt = g.measureText("Mg");
+      var asc = mt.fontBoundingBoxAscent || parseFloat(pcs.fontSize) * 0.8;
+      var desc = mt.fontBoundingBoxDescent || parseFloat(pcs.fontSize) * 0.2;
+      for (var ci = 0; ci < txt.length; ci++) {
+        var chr = txt.charAt(ci);
+        if (!chr.trim()) continue;
+        range.setStart(node, ci);
+        range.setEnd(node, ci + 1);
+        var cr = range.getBoundingClientRect();
+        if (!cr.width && !cr.height) continue;
+        var gx = cr.left - x0;
+        var gy = cr.top - y0 + (cr.height - (asc + desc)) / 2 + asc;
+        if (!noFill) { g.fillStyle = fill; g.fillText(chr, gx, gy); }
+        if (strokeW > 0) {
+          g.strokeStyle = strokeC;
+          g.lineWidth = strokeW;
+          g.strokeText(chr, gx, gy);
+        }
+      }
+    }
+
+    var img = g.getImageData(0, 0, capCanvas.width, capCanvas.height).data;
+    var cw = capCanvas.width;
+    var lum = new Float32Array(W * H);
+    for (var yy = 0; yy < H; yy++) {
+      for (var xx = 0; xx < W; xx++) {
+        var m = 0;
+        for (var sy = 0; sy < SC; sy++) {
+          var rowBase = ((yy * SC + sy) * cw + xx * SC) * 4;
+          for (var sx = 0; sx < SC; sx++) {
+            var idx = rowBase + sx * 4;
+            m += (img[idx] * 0.2126 + img[idx + 1] * 0.7152 + img[idx + 2] * 0.0722) / 255;
+          }
+        }
+        lum[yy * W + xx] = m / (SC * SC);
+      }
+    }
+    return { w: W, h: H, lum: lum };
+  }
+
+  /* --- draw one ASCII frame at character size S --- */
+  var ASCII_S = 5;
+  var SAMPLE = new Float32Array(4 * 6);
+
+  function buildGrid(src, S){
+    var W = src.w, H = src.h, lum = src.lum;
+    var probe = document.createElement("canvas").getContext("2d");
+    probe.font = "400 " + S + "px " + MONO;
+    var adv = Math.max(1, probe.measureText("M").width);
+    var cols = Math.max(1, Math.floor(W / adv));
+    var rows = Math.max(1, Math.ceil(H / S));
+    var chars = new Uint16Array(cols * rows);
+    var N = CELL, tScale = INK;
+    for (var row = 0; row < rows; row++) {
+      var y0 = row * S, y1 = Math.min(H, y0 + S);
+      for (var col = 0; col < cols; col++) {
+        var x0 = col * adv, x1 = Math.min(W, x0 + adv);
+        var sum = 0;
+        for (var j = 0; j < GY; j++) {
+          var ya = y0 + (y1 - y0) * j / GY;
+          var yb = y0 + (y1 - y0) * (j + 1) / GY;
+          var sy0 = Math.max(0, Math.floor(ya)), sy1 = Math.min(H, Math.ceil(yb));
+          for (var i = 0; i < GX; i++) {
+            var xa = x0 + (x1 - x0) * i / GX;
+            var xb = x0 + (x1 - x0) * (i + 1) / GX;
+            var sx0 = Math.max(0, Math.floor(xa)), sx1 = Math.min(W, Math.ceil(xb));
+            var acc = 0, cnt = 0;
+            for (var sy = sy0; sy < sy1; sy++) {
+              var base = sy * W;
+              for (var sx = sx0; sx < sx1; sx++) { acc += lum[base + sx]; cnt++; }
+            }
+            var tv = (cnt ? acc / cnt : 0) * tScale;
+            if (tv > 1) tv = 1;
+            SAMPLE[j * GX + i] = tv;
+            sum += tv;
+          }
+        }
+        var ch = bestGlyph(SAMPLE, sum / N);
+        chars[row * cols + col] = ch.charCodeAt(0);
+      }
+    }
+    return { w: W, h: H, S: S, adv: adv, cols: cols, rows: rows, chars: chars };
+  }
+
+
+  var BAYER8 = [
+    0, 32, 8, 40, 2, 34, 10, 42,
+    48, 16, 56, 24, 50, 18, 58, 26,
+    12, 44, 4, 36, 14, 46, 6, 38,
+    60, 28, 52, 20, 62, 30, 54, 22,
+    3, 35, 11, 43, 1, 33, 9, 41,
+    51, 19, 59, 27, 49, 17, 57, 25,
+    15, 47, 7, 39, 13, 45, 5, 37,
+    63, 31, 55, 23, 61, 29, 53, 21
+  ];
+  var SCRAMBLE = "#*+=~:;.-/\\|<>[]{}()";
+
+  function renderGrid(grid, frame){
+    var W = grid.w, H = grid.h, S = grid.S;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (asciiCv.width !== pw || asciiCv.height !== ph) { asciiCv.width = pw; asciiCv.height = ph; }
+    var g = ACTX;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = "#050508";
+    g.fillRect(0, 0, W, H);
+    g.font = "400 " + S + "px " + MONO;
+    g.textAlign = "left";
+    g.textBaseline = "alphabetic";
+    g.fillStyle = "#f2efe6";
+
+    var cols = grid.cols, rows = grid.rows;
+    var base = grid.chars, target = frame.target || base;
+    var mode = frame.mode || 0, p = frame.p || 0, tick = frame.tick || 0;
+    for (var row = 0; row < rows; row++) {
+      var line = "";
+      var any = false;
+      for (var col = 0; col < cols; col++) {
+        var idx = row * cols + col;
+        var code = base[idx];
+        if (mode === 1 || mode === 2) {
+          var th = (BAYER8[(row & 7) * 8 + (col & 7)] + 0.5) / 64;
+          var wave = p * 1.45 - 0.28 + (row / rows) * 0.36 + (col / cols) * 0.08;
+          var on = th < wave;
+          if (mode === 1) {
+            if (on) {
+              code = 32;
+              if (tick && wave - th < 0.05) {
+                var h1 = (idx * 1103515245 + tick * 12345) >>> 0;
+                code = SCRAMBLE.charCodeAt(h1 % SCRAMBLE.length);
+              }
+            }
+          } else {
+            if (on) {
+              code = target[idx];
+              if (tick && wave - th < 0.05) {
+                var h2 = (idx * 2654435761 + tick * 9871) >>> 0;
+                code = SCRAMBLE.charCodeAt(h2 % SCRAMBLE.length);
+              }
+            } else {
+              code = 32;
+            }
+          }
+        } else if (mode === 3) {
+          code = target[idx];
+        }
+        line += String.fromCharCode(code);
+        if (code !== 32) any = true;
+      }
+      if (any) g.fillText(line, 0, row * S + S * 0.8);
+    }
+  }
+
+  function cancelMode(){
+    asciiToken++;
+    if (asciiState) {
+      cancelAnimationFrame(asciiState.raf);
+      if (asciiState.timer) clearTimeout(asciiState.timer);
+      asciiState = null;
+    }
+    if (!asciiCv) return;
+    asciiCv.style.display = "none";
+    asciiCv.style.transition = "";
+    asciiCv.style.opacity = "1";
+  }
+
+  function startMode(oldGrid, newGrid, target, fadeIn){
+    if (!asciiCv || !ACTX) { if (target != null) show(target); return; }
+    if (!oldGrid.cols || !newGrid.cols) {
+      asciiCv.style.display = "none";
+      if (target != null) show(target);
+      return;
+    }
+    var token = asciiToken;
+
+    var st = { raf: 0, timer: 0, target: target, swapped: false };
+    asciiState = st;
+
+    asciiCv.style.display = "block";
+    asciiCv.style.left = "0";
+    asciiCv.style.top = "0";
+    asciiCv.style.width = oldGrid.w + "px";
+    asciiCv.style.height = oldGrid.h + "px";
+
+    renderGrid(oldGrid, { mode: 0 });
+    if (fadeIn) {
+      asciiCv.style.transition = "";
+      asciiCv.style.opacity = "0";
+      renderGrid(oldGrid, { mode: 0 });
+      asciiCv.style.transition = "opacity .14s linear";
+      asciiCv.style.opacity = "1";
+    } else {
+      asciiCv.style.transition = "";
+      asciiCv.style.opacity = "1";
+    }
+
+    var FADE = fadeIn ? 140 : 0;
+    var HOLD1 = 110, OUT = 230, GAP = 35, IN = 270, HOLD2 = 230, OUT2 = 180;
+    var o0 = FADE + HOLD1, o1 = o0 + OUT, i0 = o1 + GAP, i1 = i0 + IN, h1 = i1 + HOLD2;
+    var t0 = performance.now();
+
+    function frame(now){
+      if (token !== asciiToken) return;
+      var t = now - t0;
+      if (t < o0) {
+        st.raf = requestAnimationFrame(frame);
+        return;
+      }
+      if (t < o1) {
+        var p1 = (t - o0) / OUT;
+        renderGrid(oldGrid, { mode: 1, p: p1, tick: Math.floor(t / 40) });
+        st.raf = requestAnimationFrame(frame);
+      } else if (t < i0) {
+        if (!st.swapped) {
+          st.swapped = true;
+          if (target != null) show(target);
+        }
+        renderGrid(oldGrid, { mode: 1, p: 1, tick: Math.floor(t / 40) });
+        st.raf = requestAnimationFrame(frame);
+      } else if (t < i1) {
+        var p2 = (t - i0) / IN;
+        renderGrid(newGrid, { mode: 2, target: newGrid.chars, p: p2, tick: Math.floor(t / 40) });
+        st.raf = requestAnimationFrame(frame);
+      } else if (t < h1) {
+        renderGrid(newGrid, { mode: 3 });
+        st.raf = requestAnimationFrame(frame);
+      } else {
+        renderGrid(newGrid, { mode: 3 });
+        asciiCv.style.transition = "opacity .2s linear";
+        asciiCv.style.opacity = "0";
+        st.timer = setTimeout(function(){
+          if (token !== asciiToken) return;
+          asciiCv.style.display = "none";
+          asciiCv.style.transition = "";
+          asciiCv.style.opacity = "1";
+          asciiState = null;
+        }, 220);
+      }
+    }
+    st.raf = requestAnimationFrame(frame);
+  }
+
+  function runMode(oldSrc, newSrc, target, fadeIn){
+    cancelMode();
+    var oldGrid = buildGrid(oldSrc, ASCII_S);
+    var newGrid = buildGrid(newSrc, ASCII_S);
+    startMode(oldGrid, newGrid, target, fadeIn);
+  }
+
+  function coverMode(src){
+    cancelMode();
+    var grid = buildGrid(src, ASCII_S);
+    var token = asciiToken;
+    asciiCv.style.display = "block";
+    asciiCv.style.transition = "";
+    asciiCv.style.opacity = "1";
+    asciiCv.style.left = "0";
+    asciiCv.style.top = "0";
+    asciiCv.style.width = grid.w + "px";
+    asciiCv.style.height = grid.h + "px";
+    renderGrid(grid, { mode: 0 });
+    return { grid: grid, token: token };
+  }
+
+  function show(i){
+    for (var k = 0; k < pages.length; k++) pages[k].classList.toggle("active", +pages[k].dataset.page === i);
+    for (var j = 0; j < links.length; j++) {
+      var on = +links[j].dataset.go === i;
+      if (links[j].closest(".nav") || links[j].closest(".rail")) {
+        links[j].classList.toggle("on", on);
+        if (on) links[j].setAttribute("aria-current", "page");
+        else links[j].removeAttribute("aria-current");
+      }
+    }
+    pn.textContent = "0" + (i + 1);
+    document.title = titles[i];
+    current = i;
+  }
+
+  function go(i, push){
+    if (i === current) {
+      cancelMode();
+      if (history.replaceState && location.hash !== "#" + ids[i]) history.replaceState(null, "", "#" + ids[i]);
+      return;
+    }
+    if (push !== false && history.pushState) history.pushState(null, "", "#" + ids[i]);
+    if (reduced) { cancelMode(); show(i); return; }
+    if (asciiState && asciiState.target === i) return;
+
+    cancelMode();
+    var prev = current;
+    var oldSrc = captureHUD();
+    show(i);
+    var newSrc = captureHUD();
+    show(prev);
+    runMode(oldSrc, newSrc, i, true);
+  }
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (!a) return;
+    e.preventDefault();
+    go(+a.dataset.go);
+  });
+
+  addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); go(Math.min(4, current + 1)); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(Math.max(0, current - 1)); }
+  });
+
+  addEventListener("popstate", function(){
+    var idx = ids.indexOf((location.hash || "").replace("#", ""));
+    if (idx < 0) idx = 0;
+    if (idx !== current) { cancelMode(); show(idx); }
+  });
+
+  addEventListener("resize", function(){ cancelMode(); }, { passive: true });
+
+  var start = ids.indexOf((location.hash || "").replace("#", ""));
+  show(start >= 0 ? start : 0);
+
+  window.__assemble = function(container, update){
+    if (!container || reduced || !asciiCv) { update(); return; }
+    var src = captureHUD();
+    var covered = coverMode(src);
+    if (!covered || !covered.grid.cols) { update(); return; }
+    update();
+    var newGrid = buildGrid(captureHUD(), ASCII_S);
+    startMode(covered.grid, newGrid, null, false);
   };
 
-  var sel = document.getElementById("lang");
-  function apply(lang) {
-    var dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang;
-    document.title = dict.title;
-    sel.value = lang;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i18n")];
-      if (v != null) el.textContent = v;
-    });
-  }
-  sel.addEventListener("change", function () { apply(sel.value); });
-  apply("en");
 })();
+</script>
+<script>
+(function(){
+  "use strict";
+  var RECIPES = [
+    { name: "OXO Lungo", method: "OXO", dose: 22, water: 220, temp: 93, clicks: "90–95",
+      notes: "Very coarse · 9–9.5 on K-Ultra. Slow push, saturate later.", steps: [] },
+    { name: "OXO Soup", method: "OXO", dose: 22, water: 75, temp: 93, clicks: "15",
+      notes: "Espresso grind · slow first push, then push quickly.", steps: [] },
+    { name: "Aeropress Hoffman", method: "AeroPress", dose: 11, water: 200, temp: 93, clicks: "55",
+      notes: "Or 14 g / 250 ml.", steps: [[0, "Pour 200 ml"], [120, "Shake server"], [150, "Extraction"], [180, "Finish"]] },
+    { name: "Namja Coffee V60", method: "V60", dose: 15, water: 260, temp: 86, clicks: "50",
+      notes: "Stir 3 times at the bloom.", steps: [[0, "Pour 70 ml · stir 3×"], [30, "Pour 210 ml"], [80, "Pour 260 ml"], [150, "Finish"]] },
+    { name: "B75 18 g", method: "B75", dose: 18, water: 180, temp: 93, clicks: "55",
+      notes: "", steps: [[0, "Pour 30 ml"], [30, "Pour 70 ml"], [60, "Pour 120 ml"], [90, "Pour 180 ml"]] },
+    { name: "V60 500 ml", method: "V60", dose: 30, water: 500, temp: 93, clicks: "55",
+      notes: "", steps: [[0, "Pour 60 ml"], [45, "Pour 300 ml"], [75, "Pour 500 ml · stir 1 cw / 1 ccw"], [180, "Finish"]] },
+    { name: "B75 20 g", method: "B75", dose: 20, water: 300, temp: 93, clicks: "55",
+      notes: "Drip assist on the last pour.", steps: [[0, "Pour 60 ml"], [30, "Pour 130 ml"], [60, "Pour 200 ml"], [75, "Pour 300 ml · drip assist"]] },
+    { name: "Aeropress Tricolate", method: "AeroPress", dose: 15, water: 210, temp: 93, clicks: "60",
+      notes: "Needs two drip assists. Don't shake; use a WDT tool.", steps: [[0, "Pour 45 ml"], [60, "Pour 210 ml"], [270, "Finish"]] }
+  ];
+
+  var list = document.getElementById("clist");
+  if (!list) return;
+  var cm = document.getElementById("cmethod");
+  var cn = document.getElementById("cname");
+  var cs = document.getElementById("cspec");
+  var cst = document.getElementById("csteps");
+  var cno = document.getElementById("cnotes");
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), x = s % 60;
+    return m + ":" + (x < 10 ? "0" + x : String(x));
+  }
+
+  function spec(r) {
+    var total = r.steps.length ? fmt(r.steps[r.steps.length - 1][0]) : "—";
+    return '<div><b>' + r.dose + '</b><span>g dose</span></div>' +
+      '<div><b>' + r.water + '</b><span>g water</span></div>' +
+      '<div><b>' + r.temp + '</b><span>°C</span></div>' +
+      '<div><b>' + total + '</b><span>total</span></div>' +
+      '<div><b>' + r.clicks + '</b><span>clicks · K-Ultra</span></div>';
+  }
+
+  function steps(r) {
+    if (!r.steps.length) return '<li class="nosteps">No timed steps — use it as a stopwatch.</li>';
+    return r.steps.map(function (s) {
+      return '<li><b>' + fmt(s[0]) + '</b><p>' + s[1] + '</p></li>';
+    }).join("");
+  }
+
+  function render(i) {
+    var r = RECIPES[i];
+    var btns = list.querySelectorAll("button");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].classList.toggle("on", k === i);
+      btns[k].setAttribute("aria-pressed", k === i ? "true" : "false");
+    }
+    cm.textContent = r.method;
+    cn.textContent = r.name;
+    cs.innerHTML = spec(r);
+    cst.innerHTML = steps(r);
+    cno.textContent = r.notes || "";
+  }
+
+  RECIPES.forEach(function (r, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    var t = document.createElement("b");
+    t.textContent = r.name;
+    var m = document.createElement("span");
+    m.textContent = r.method;
+    b.appendChild(t);
+    b.appendChild(m);
+    b.addEventListener("click", function () {
+      var d = document.querySelector(".cdetail");
+      if (window.__assemble && d) window.__assemble(d, function(){ render(i); });
+      else render(i);
+    });
+    list.appendChild(b);
+  });
+
+  render(5);
+})();
+</script>
+<script>
+(function(){
+var cv = document.getElementById("brew");
+  if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var W = 160, H = 200;
+  var off = document.createElement("canvas");
+  off.width = W; off.height = H;
+  var g = off.getContext("2d");
+  var bayer = [
+    [0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],
+    [12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+    [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],
+    [15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]
+  ];
+  var out = ctx.createImageData(W, H);
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var visible = true, last = 0;
+
+  function gray(v) { v = Math.max(0, Math.min(255, Math.round(v))); return "rgb(" + v + "," + v + "," + v + ")"; }
+  function rect(x, y, w, h, v, stroke) {
+    g.fillStyle = gray(v); g.fillRect(x, y, w, h);
+    if (stroke) { g.strokeStyle = "#000"; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, h - 3); }
+  }
+  function poly(pts, fill, stroke) {
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath();
+    if (fill != null) { g.fillStyle = gray(fill); g.fill(); }
+    if (stroke) { g.strokeStyle = "#000"; g.lineWidth = 3; g.stroke(); }
+  }
+  function line(x1, y1, x2, y2, v, w) {
+    g.strokeStyle = gray(v); g.lineWidth = w || 2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  }
+
+  function draw(now) {
+    var t = now / 1000;
+    g.clearRect(0, 0, W, H);
+
+    // dithered background field
+    var bg = g.createRadialGradient(86, 96, 8, 86, 96, 132);
+    bg.addColorStop(0, "#f7f7f7"); bg.addColorStop(0.55, "#d2d2d2"); bg.addColorStop(1, "#8d8d8d");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+    // beans
+    var beans = [[18,170],[30,184],[134,168],[122,183]];
+    for (var b = 0; b < beans.length; b++) {
+      g.fillStyle = gray(150); g.beginPath();
+      g.ellipse(beans[b][0], beans[b][1], 5, 3.5, -0.4, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "#000"; g.lineWidth = 1.5; g.stroke();
+      g.strokeStyle = gray(40); g.beginPath(); g.moveTo(beans[b][0] - 2, beans[b][1]); g.lineTo(beans[b][0] + 2, beans[b][1]); g.stroke();
+    }
+
+    // Stagg-style kettle: tall cylinder, long gooseneck, base display
+    rect(10, 34, 40, 60, 210, true);
+    rect(10, 34, 8, 60, 245, false);
+    rect(42, 40, 8, 50, 160, false);
+    rect(18, 28, 24, 7, 185, true);
+    rect(27, 22, 6, 6, 0, false);
+    g.strokeStyle = "#000"; g.lineWidth = 3; g.beginPath();
+    g.moveTo(10, 46); g.lineTo(2, 52); g.lineTo(2, 82); g.lineTo(10, 88); g.stroke();
+    rect(6, 94, 48, 9, 25, true);
+    rect(14, 96, 16, 4, 235, true);
+    g.fillStyle = "#000";
+    g.fillRect(18, 97, 2, 2); g.fillRect(22, 97, 2, 2); g.fillRect(26, 97, 2, 2);
+    g.strokeStyle = "#000"; g.lineWidth = 1.5; g.beginPath(); g.arc(40, 98, 2.5, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = "#000"; g.lineWidth = 2; g.beginPath();
+    g.moveTo(50, 44); g.bezierCurveTo(64, 34, 60, 12, 78, 16);
+    g.bezierCurveTo(92, 19, 88, 38, 86, 52); g.stroke();
+
+    // brew water stream
+    for (var sy = 53; sy < 74; sy += 3) {
+      if ((sy + Math.floor(t * 28)) % 6 < 3) { g.fillStyle = "#000"; g.fillRect(85, sy, 2, 2); }
+    }
+
+    // V60 cone
+    rect(58, 74, 78, 5, 0, false);
+    poly([[62,79],[132,79],[110,120],[84,120]], 224, true);
+    poly([[70,86],[124,86],[110,114],[84,114]], 170, true);
+    for (var i = 0; i < 3; i++) line(74 + i * 9, 88, 90 + i * 5, 112, 120, 1);
+    rect(88, 108, 18, 6, 35, false);
+
+    // carafe
+    line(90, 120, 90, 132, 0, 3); line(110, 120, 110, 132, 0, 3);
+    poly([[78,132],[122,132],[128,184],[72,184]], 232, true);
+    g.strokeStyle = "#000"; g.lineWidth = 3; g.beginPath(); g.arc(128, 150, 12, -Math.PI / 2, Math.PI / 2); g.stroke();
+    rect(70, 184, 60, 4, 0, false);
+
+    // coffee level rises/falls
+    var level = 12 + 7 * (0.5 + 0.5 * Math.sin(t * 0.9));
+    var top = 180 - level;
+    poly([[78, top],[122, top],[124, 180],[76, 180]], 30, false);
+    g.strokeStyle = gray(12); g.lineWidth = 2; g.beginPath();
+    for (var x = 78; x <= 122; x += 4) { g.lineTo(x, top + Math.sin(x * 0.35 + t * 2) * 1.5); }
+    g.stroke();
+
+    // drips
+    for (var d = 0; d < 3; d++) {
+      var p = (t * 0.55 + d / 3) % 1;
+      g.fillStyle = "#000"; g.fillRect(95, 122 + p * 10, 3, 3);
+    }
+
+    // steam
+    for (var s = 0; s < 3; s++) {
+      for (var j = 0; j < 6; j++) {
+        var sx = 100 + s * 8 + Math.sin(t * 1.4 + j * 0.9 + s) * 2;
+        var sy2 = 22 + j * 7 - (t * 3 % 4);
+        g.fillStyle = gray(80); g.fillRect(sx, sy2, 2, 2);
+      }
+    }
+
+    // 1-bit ordered dither
+    var src = g.getImageData(0, 0, W, H).data;
+    var d = out.data;
+    for (var y = 0; y < H; y++) {
+      for (var x2 = 0; x2 < W; x2++) {
+        var k = (y * W + x2) * 4;
+        var v = (src[k] + src[k + 1] + src[k + 2]) / 3;
+        var th = ((bayer[y & 7][x2 & 7] + 0.5) / 64) * 255;
+        if (v < th) { d[k] = 18; d[k + 1] = 17; d[k + 2] = 16; d[k + 3] = 255; }
+        else { d[k + 3] = 0; }
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(cv);
+  }
+
+  if (reduce) { draw(1600); }
+  else {
+    function frame(now) {
+      if (visible && !document.hidden && now - last > 66) { last = now; draw(now); }
+      requestAnimationFrame(frame);
+    }
+    draw(900);
+    requestAnimationFrame(frame);
+  }
+})();
+
 </script>
 </body>
 </html>
