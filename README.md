@@ -42,7 +42,7 @@ Five pages: **Index**, **Profile**, **Experience**, **Coffee**, **Contact**.
 - Coffee: all 8 recipes — OXO Lungo/Soup, Aeropress Hoffman/Tricolate, Namja V60, V60 500 ml, B75 18 g and 20 g — each with dose, water, temperature, pours, and 1Zpresso K-Ultra clicks. Recipe changes use the same HUD-wide ASCII transition.
 - Coffee includes the 1-bit dithered V60 pour-over animation (campfire-style canvas, 160×200, paused when hidden).
 - Profile: Hugging Face repos (ROCm / Strix Halo).
-- Contact: email, GitHub, LinkedIn, X, résumé.
+- Contact: email, GitHub, LinkedIn, X, Bandcamp, résumé.
 
 ## Stack
 
